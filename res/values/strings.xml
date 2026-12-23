@@ -569,6 +569,10 @@
     <string name="toast_cutout_aspect_ratio_fix">Turn on fullscreen video with cutouts for correct aspect ratio.</string>
     <string name="preference_enable_cutout_both_sidesx">Cut display equally on both sides</string>
     <string name="preference_enable_cutout_both_sidesx_summary">Cut the display equally on both sides, so the screen is symmetrical.</string>
+    <string name="preference_ambient_mode">Ambient mode</string>
+    <string name="preference_ambient_mode_summary">In fullscreen, fill the black bars above and below the video with a soft glow of its colors.</string>
+    <string name="preference_ambient_mode_intensity">Ambient mode intensity</string>
+    <string name="preference_ambient_mode_blur">Ambient mode blur</string>
     <string name="category_languages">Subtitles</string>
     <string name="subtitles_hide_default">Hide subtitles by default</string>
     <string name="subtitles_hide_default_summary">Hide regular subtitles by default; matching forced subtitles may still be shown</string>

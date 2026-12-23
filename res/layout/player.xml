@@ -16,6 +16,12 @@
             android:visibility="invisible"
     />
 
+    <!-- Ambient mode glow, behind the video so it only shows in the bars -->
+    <com.archos.mediacenter.video.player.AmbientGlowView
+            android:id="@+id/ambient_glow_view"
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent" />
+
     <FrameLayout
             android:layout_width="fill_parent"
             android:layout_height="fill_parent" >

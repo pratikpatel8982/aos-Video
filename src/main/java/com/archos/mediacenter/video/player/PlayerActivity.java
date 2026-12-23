@@ -382,6 +382,7 @@ public class PlayerActivity extends AppCompatActivity implements PlayerControlle
     private View                mPlayerControllerPlaceholder;
     private Player              mPlayer;
     private SurfaceController   mSurfaceController;
+    private AmbientGlowController mAmbientGlow;
     private SubtitleManager     mSubtitleManager = null;
     private View                mProgressView;
     private TextView            mBufferView;
@@ -843,6 +844,7 @@ public class PlayerActivity extends AppCompatActivity implements PlayerControlle
         mSurfaceController.mCutBothSidesX = cutBothSidesX;
 
         mSurfaceController.setListener(mSurfaceListener);
+        mAmbientGlow = new AmbientGlowController(this, mRootView);
 
         View menuAnchor = mRootView.findViewById(R.id.menu_anchor);
         mProgressView = mRootView.findViewById(R.id.progress_indicator);
@@ -1020,6 +1022,7 @@ public class PlayerActivity extends AppCompatActivity implements PlayerControlle
         if (mUri != null) applySavedZoom(mUri);
 
         mSurfaceController.setProjectorMode(mPreferences.getBoolean(KEY_PLAYER_PROJECTOR_MODE, false));
+        mAmbientGlow.start(mPreferences);
 
         if (log.isDebugEnabled()) log.debug("onStart: Setting audio transformer");
         if (LibAvos.isAvailable()) {
@@ -1291,6 +1294,7 @@ public class PlayerActivity extends AppCompatActivity implements PlayerControlle
     protected void onStop() {
         super.onStop();
         if (log.isDebugEnabled()) log.debug("onStop");
+        mAmbientGlow.stop();
         flushZoomSave();
 
         // Refresh the service-owned handoff position in case playback continued behind Home.
